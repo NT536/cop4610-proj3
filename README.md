@@ -3,38 +3,37 @@
 [Description]
 
 ## Group Members
-- **John Doe**: jd19@fsu.edu
-- **Jane Smith**: js19@fsu.edu
-- **Alex Brown**: ab19@fsu.edu
+- **Malachi Davey**: mld24d@fsu.edu
+- **Nathaniel Thompson**: ntt23@fsu.edu
 ## Division of Labor
 
 ### Part 1: Mounting the Image
 - **Responsibilities**: [Description]
-- **Assigned to**: John Doe
+- **Assigned to**: Nathaniel Thompson, Malachi Davey
 
 ### Part 2: Navigation
 - **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
+- **Assigned to**: Malachi Davey, Nathaniel Thompson
 
 ### Part 3: Create
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
+- **Assigned to**: Nathaniel Thompson, Malachi Davey
 
 ### Part 4: Read
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
+- **Assigned to**: Malachi Davey, Nathaniel Thompson
 
 ### Part 5: Update
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown, Jane Smith
+- **Assigned to**: Nathaniel Thompson, Malachi Davey
 
 ### Part 6: Delete
 - **Responsibilities**: [Description]
-- **Assigned to**: Jane Smith
+- **Assigned to**: Malachi Davey, Nathaniel Thompson
 
 ### Extra Credit
 - **Responsibilities**: [Description]
-- **Assigned to**: Alex Brown
+- **Assigned to**: Nathaniel Thompson, Malachi Davey
 
 ## File Listing
 ```
