@@ -32,25 +32,32 @@ int main(int argc, char *argv[]) {
 		char *input = get_input();
 		tokenlist *tokens = get_tokens(input);
 
+        //reading bpb
+        BPB bpb;
+        fseek(fs, 0, SEEK_SET);
+        fread(&bpb, sizeof(BPB), 1, fs);
+
 		// Process tokens here (e.g., execute commands)
         if(strcmp(tokens->token, "info") == 0) {
-            // Handle the "info" command here
-            printf("Bytes per sector: %d\n", );
-            printf("Sectors per cluster: %d\n", );
-            printf("Total clusters in data region: %d\n", );
-            printf("# of entries in one FAT: %d\n", );
-            printf("Size of Image (bytes): %d\n", );
-            printf("Root Cluster: %d\n", );
-
+            // Handle the "info" command
+            printf("Bytes per sector: %d\n", bpb.BPB_BytsPerSec);
+            printf("Sectors per cluster: %d\n", bpb.BPB_SecPerClus);
+            printf("Total clusters in data region: %d\n", (bpb.BPB_TotSec32 - bpb.BPB_RsvdSecCnt - (bpb.BPB_FATSz32 * bpb.BPB_NumFATs)) / bpb.BPB_SecPerClus);
+            printf("# of entries in one FAT: %d\n", bpb.BPB_FATSz32 * bpb.BPB_BytsPerSec / 4);
+            printf("Size of Image (bytes): %d\n", bpb.BPB_TotSec32 * bpb.BPB_BytsPerSec);
+            printf("Root Cluster: %d\n", bpb.BPB_RootClus);
         }
-        if(strcmp(tokens->token, "exit") == 0) {
-            // Handle the "info" command here
+        else if(strcmp(tokens->token, "exit") == 0) {
+            // Handle the "exit" command
             fclose(fs);
             free(input);
 	    	free_tokens(tokens);
             return 0;
         }
-
+        else {
+            fprintf(stderr, "Unknown command: %s\n", tokens->token);
+        }
+        
 		free(input);
 		free_tokens(tokens);
 	}
