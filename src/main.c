@@ -5,6 +5,7 @@
 #include <sys/wait.h>
 #include "lexer.h"
 #include "bpb.h"
+#include "navigation.h" // #part 2 navigation
 
 //main needs to take in arguments (argc, argv) and check if they match a FAT32 filesystem
 
@@ -27,7 +28,7 @@ int main(int argc, char *argv[]) {
     }
     //main shell loop
     while (1) {
-		printf("%s> ", argv[1]);
+		printf("%s%s/> ", argv[1], cwd_path); // #part 2 navigation - show current path in prompt
 
 		char *input = get_input();
 		tokenlist *tokens = get_tokens(input);
@@ -47,6 +48,14 @@ int main(int argc, char *argv[]) {
             printf("Size of Image (bytes): %d\n", bpb.BPB_TotSec32 * bpb.BPB_BytsPerSec);
             printf("Root Cluster: %d\n", bpb.BPB_RootClus);
         }
+        // #part 2 navigation - cd command
+        else if(strcmp(tokens->token, "cd") == 0) {
+            cmd_cd(tokens, fs, &bpb);
+        }
+        // #part 2 navigation - ls command
+        else if(strcmp(tokens->token, "ls") == 0) {
+            cmd_ls(tokens, fs, &bpb);
+        }
         else if(strcmp(tokens->token, "exit") == 0) {
             // Handle the "exit" command
             fclose(fs);
@@ -57,7 +66,7 @@ int main(int argc, char *argv[]) {
         else {
             fprintf(stderr, "Unknown command: %s\n", tokens->token);
         }
-        
+
 		free(input);
 		free_tokens(tokens);
 	}
