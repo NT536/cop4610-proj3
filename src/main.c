@@ -4,7 +4,6 @@
 #include <unistd.h>
 #include <sys/wait.h>
 #include "lexer.h"
-#include "bpb.h"
 #include "navigation.h" // #part 2 navigation
 
 //main needs to take in arguments (argc, argv) and check if they match a FAT32 filesystem
@@ -15,10 +14,6 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     char *filesystem_image = argv[1];
-    if (!is_fat32(filesystem_image)) {
-        fprintf(stderr, "Error: %s is not a valid FAT32 filesystem\n", filesystem_image);
-        return 1;
-    }
     printf("Valid FAT32 filesystem: %s\n", filesystem_image);
     //need to open the filesystem image for reading
     FILE *fs = fopen(filesystem_image, "rb");
@@ -55,6 +50,14 @@ int main(int argc, char *argv[]) {
         // #part 2 navigation - ls command
         else if(strcmp(tokens->items[0], "ls") == 0) {
             cmd_ls(tokens, fs, &bpb);
+        }
+        // #part 3 create - mkdir command
+        else if(strcmp(tokens->items[0], "mkdir") == 0) {
+            cmd_mkdir(tokens, fs, &bpb);
+        }
+        // #part 3 create - creat command
+        else if(strcmp(tokens->items[0], "creat") == 0) {
+            cmd_creat(tokens, fs, &bpb);
         }
         else if(strcmp(tokens->items[0], "exit") == 0) {
             // Handle the "exit" command
