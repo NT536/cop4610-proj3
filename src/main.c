@@ -39,7 +39,7 @@ int main(int argc, char *argv[]) {
         fread(&bpb, sizeof(BPB), 1, fs);
 
 		// Process tokens here (e.g., execute commands)
-        if(strcmp(tokens->token, "info") == 0) {
+        if(strcmp(tokens->items[0], "info") == 0) {
             // Handle the "info" command
             printf("Bytes per sector: %d\n", bpb.BPB_BytsPerSec);
             printf("Sectors per cluster: %d\n", bpb.BPB_SecPerClus);
@@ -49,14 +49,14 @@ int main(int argc, char *argv[]) {
             printf("Root Cluster: %d\n", bpb.BPB_RootClus);
         }
         // #part 2 navigation - cd command
-        else if(strcmp(tokens->token, "cd") == 0) {
+        else if(strcmp(tokens->items[0], "cd") == 0) {
             cmd_cd(tokens, fs, &bpb);
         }
         // #part 2 navigation - ls command
-        else if(strcmp(tokens->token, "ls") == 0) {
+        else if(strcmp(tokens->items[0], "ls") == 0) {
             cmd_ls(tokens, fs, &bpb);
         }
-        else if(strcmp(tokens->token, "exit") == 0) {
+        else if(strcmp(tokens->items[0], "exit") == 0) {
             // Handle the "exit" command
             fclose(fs);
             free(input);
@@ -64,7 +64,7 @@ int main(int argc, char *argv[]) {
             return 0;
         }
         else {
-            fprintf(stderr, "Unknown command: %s\n", tokens->token);
+            fprintf(stderr, "Unknown command: %s\n", tokens->items[0]);
         }
 
 		free(input);
