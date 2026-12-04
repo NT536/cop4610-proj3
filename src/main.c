@@ -1,12 +1,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
-#include <sys/wait.h>
 #include "lexer.h"
 #include "navigation.h" // #part 2 navigation
+#include "create.h"
 
 //main needs to take in arguments (argc, argv) and check if they match a FAT32 filesystem
+
+FILE *fs;
+BPB bpb;
+int cwd_cluster;
+char cwd_path[MAX_PATH_LEN];
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
@@ -16,22 +20,23 @@ int main(int argc, char *argv[]) {
     char *filesystem_image = argv[1];
     printf("Valid FAT32 filesystem: %s\n", filesystem_image);
     //need to open the filesystem image for reading
-    FILE *fs = fopen(filesystem_image, "rb");
+    fs = fopen(filesystem_image, "rb+");
     if (!fs) {
         perror("Error opening filesystem image");
         return 1;
     }
+    if (fread(&bpb, sizeof(BPB), 1, fs) != 1) {
+        fprintf(stderr, "Error reading FAT32 boot sector\n");
+        fclose(fs);
+        return 1;
+    }
+    cwd_cluster = bpb.BPB_RootClus;
     //main shell loop
     while (1) {
 		printf("%s%s/> ", argv[1], cwd_path); // #part 2 navigation - show current path in prompt
 
 		char *input = get_input();
 		tokenlist *tokens = get_tokens(input);
-
-        //reading bpb
-        BPB bpb;
-        fseek(fs, 0, SEEK_SET);
-        fread(&bpb, sizeof(BPB), 1, fs);
 
 		// Process tokens here (e.g., execute commands)
         if(strcmp(tokens->items[0], "info") == 0) {
@@ -45,11 +50,11 @@ int main(int argc, char *argv[]) {
         }
         // #part 2 navigation - cd command
         else if(strcmp(tokens->items[0], "cd") == 0) {
-            cmd_cd(tokens, fs, &bpb);
+            cmd_cd(tokens);
         }
         // #part 2 navigation - ls command
         else if(strcmp(tokens->items[0], "ls") == 0) {
-            cmd_ls(tokens, fs, &bpb);
+            cmd_ls(tokens);
         }
         // #part 3 create - mkdir command
         else if(strcmp(tokens->items[0], "mkdir") == 0) {
