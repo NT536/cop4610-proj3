@@ -4,6 +4,7 @@
 #include "lexer.h"
 #include "navigation.h" // #part 2 navigation
 #include "create.h"
+#include "open_files.h" // #part 4 read
 
 //main needs to take in arguments (argc, argv) and check if they match a FAT32 filesystem
 
@@ -63,6 +64,26 @@ int main(int argc, char *argv[]) {
         // #part 3 create - creat command
         else if(strcmp(tokens->items[0], "creat") == 0) {
             cmd_creat(tokens, fs, &bpb);
+        }
+        // #part 4 read - open command
+        else if(strcmp(tokens->items[0], "open") == 0) {
+            cmd_open(tokens, fs, &bpb);
+        }
+        // #part 4 read - close command
+        else if(strcmp(tokens->items[0], "close") == 0) {
+            cmd_close(tokens, fs, &bpb);
+        }
+        // #part 4 read - lsof command
+        else if(strcmp(tokens->items[0], "lsof") == 0) {
+            cmd_lsof(tokens);
+        }
+        // #part 4 read - lseek command
+        else if(strcmp(tokens->items[0], "lseek") == 0) {
+            cmd_lseek(tokens, fs, &bpb);
+        }
+        // #part 4 read - read command
+        else if(strcmp(tokens->items[0], "read") == 0) {
+            cmd_read(tokens, fs, &bpb);
         }
         else if(strcmp(tokens->items[0], "exit") == 0) {
             // Handle the "exit" command
