@@ -25,11 +25,11 @@
 
 ### Part 5: Update
 - **Responsibilities**: [Description]
-- **Assigned to**: Nathaniel Thompson, Malachi Davey
+- **Assigned to**: Malachi Davey, Nathaniel Thompson
 
 ### Part 6: Delete
 - **Responsibilities**: [Description]
-- **Assigned to**: Malachi Davey, Nathaniel Thompson
+- **Assigned to**: Nathaniel Thompson, Malachi Davey
 
 ### Extra Credit
 - **Responsibilities**: [Description]
@@ -40,12 +40,24 @@
 filesys/
 │
 ├── src/
+│ ├── bpb.c
+│ ├── create.c
+│ ├── delete.c
 │ ├── lexer.c
-│ └── ...
+│ ├── main.c
+│ ├── navigation.c
+│ ├── open_files.c
+│ └── update.c
 │
 ├── include/
-│ └── lexer.h
-│ └── ...
+│ ├── bpb.h
+│ ├── create.h
+│ ├── delete.h
+│ ├── lexer.h
+│ ├── main.h
+│ ├── navigation.h
+│ ├── open_files.h
+│ └── update.h
 │
 ├── README.md
 └── Makefile
