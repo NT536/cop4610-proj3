@@ -10,7 +10,7 @@
 
 FILE *fs;
 BPB bpb;
-int cwd_cluster;
+uint32_t cwd_cluster;
 char cwd_path[MAX_PATH_LEN];
 
 int main(int argc, char *argv[]) {
