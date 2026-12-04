@@ -1,5 +1,8 @@
+#ifndef BPB_H
+#define BPB_H
+
 typedef struct __attribute__((packed)) {
-    unsigned int BS_jmpBoot[3];
+    unsigned char BS_jmpBoot[3];
     unsigned char BS_OEMName[8];
     unsigned short BPB_BytsPerSec;
     unsigned char BPB_SecPerClus;
@@ -27,3 +30,5 @@ typedef struct __attribute__((packed)) {
     unsigned char BS_VolLab[11];
     unsigned char BS_FilSysType[8];
 } BPB;
+
+#endif
