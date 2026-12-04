@@ -4,6 +4,7 @@
 #include "lexer.h"
 #include "navigation.h" // #part 2 navigation
 #include "create.h"
+#include "delete.h"
 
 //main needs to take in arguments (argc, argv) and check if they match a FAT32 filesystem
 
@@ -63,6 +64,15 @@ int main(int argc, char *argv[]) {
         // #part 3 create - creat command
         else if(strcmp(tokens->items[0], "creat") == 0) {
             cmd_creat(tokens, fs, &bpb);
+        }
+
+        //part 6 delete - rm command
+        else if(strcmp(tokens->items[0], "rm") == 0) {
+            cmd_rm(tokens, fs, &bpb);
+        }
+        //part 6 delete - rmdir command
+        else if(strcmp(tokens->items[0], "rmdir") == 0) {
+            cmd_rmdir(tokens, fs, &bpb);
         }
         else if(strcmp(tokens->items[0], "exit") == 0) {
             // Handle the "exit" command
