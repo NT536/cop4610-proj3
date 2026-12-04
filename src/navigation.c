@@ -13,36 +13,36 @@
 
 /* One 32-byte FAT32 short directory entry */
 typedef struct __attribute__((packed)) {
-    char     DIR_Name[11];
-    uint8_t  DIR_Attr;
-    uint8_t  DIR_NTRes;
-    uint8_t  DIR_CrtTimeTenth;
-    uint16_t DIR_CrtTime;
-    uint16_t DIR_CrtDate;
-    uint16_t DIR_LstAccDate;
-    uint16_t DIR_FstClusHI;
-    uint16_t DIR_WrtTime;
-    uint16_t DIR_WrtDate;
-    uint16_t DIR_FstClusLO;
-    uint32_t DIR_FileSize;
+    unsigned char     DIR_Name[11];
+    unsigned char  DIR_Attr;
+    unsigned char  DIR_NTRes;
+    unsigned char  DIR_CrtTimeTenth;
+    unsigned short DIR_CrtTime;
+    unsigned short DIR_CrtDate;
+    unsigned short DIR_LstAccDate;
+    unsigned short DIR_FstClusHI;
+    unsigned short DIR_WrtTime;
+    unsigned short DIR_WrtDate;
+    unsigned short DIR_FstClusLO;
+    unsigned int DIR_FileSize;
 } DirEntry;
 
 /* Byte offset in the image where a data cluster begins */
-static long cluster_offset(uint32_t cluster) {
+static long cluster_offset(unsigned int cluster) {
     long first_data_sector = bpb.BPB_RsvdSecCnt + (long)bpb.BPB_NumFATs * bpb.BPB_FATSz32;
     long sector = first_data_sector + (long)(cluster - 2) * bpb.BPB_SecPerClus;
     return sector * bpb.BPB_BytsPerSec;
 }
 
 /* True if the value points to a real data cluster (not free / end of chain) */
-static int is_valid_cluster(uint32_t cluster) {
+static int is_valid_cluster(unsigned int cluster) {
     cluster &= FAT_MASK;
     return cluster >= 2 && cluster < FAT_EOC;
 }
 
 /* Next cluster in a chain, read from the first FAT */
-static uint32_t next_cluster(uint32_t cluster) {
-    uint32_t value = 0;
+static unsigned int next_cluster(unsigned int cluster) {
+    unsigned int value = 0;
     long offset = (long)bpb.BPB_RsvdSecCnt * bpb.BPB_BytsPerSec + (long)cluster * 4;
     fseek(fs, offset, SEEK_SET);
     fread(&value, sizeof(value), 1, fs);
@@ -51,7 +51,7 @@ static uint32_t next_cluster(uint32_t cluster) {
 
 /* True for entries that aren't real files/dirs: deleted, long-name, volume label */
 static int is_skippable(const DirEntry *entry) {
-    if ((uint8_t)entry->DIR_Name[0] == ENTRY_FREE)
+    if ((unsigned char)entry->DIR_Name[0] == ENTRY_FREE)
         return 1;
     if ((entry->DIR_Attr & ATTR_LONG_NAME) == ATTR_LONG_NAME)
         return 1;
@@ -85,18 +85,18 @@ static void display_name(const DirEntry *entry, char out[12]) {
  * If target is non-NULL, stops at the entry whose name matches and copies it
  * into found (returns 1). If target is NULL, prints each name (ls).
  */
-static int walk_dir(uint32_t dir_cluster, const char *target, DirEntry *found) {
-    uint32_t per_cluster = (uint32_t)bpb.BPB_BytsPerSec * bpb.BPB_SecPerClus / DIR_ENTRY_SIZE;
-    uint32_t cluster = dir_cluster;
+static int walk_dir(unsigned int dir_cluster, const char *target, DirEntry *found) {
+    unsigned int per_cluster = (unsigned int)bpb.BPB_BytsPerSec * bpb.BPB_SecPerClus / DIR_ENTRY_SIZE;
+    unsigned int cluster = dir_cluster;
     DirEntry entry;
     char name[12];
 
     while (is_valid_cluster(cluster)) {
-        for (uint32_t i = 0; i < per_cluster; i++) {
+        for (unsigned int i = 0; i < per_cluster; i++) {
             fseek(fs, cluster_offset(cluster) + (long)i * DIR_ENTRY_SIZE, SEEK_SET);
             if (fread(&entry, sizeof(entry), 1, fs) != 1)
                 return 0;
-            if ((uint8_t)entry.DIR_Name[0] == ENTRY_END)
+            if ((unsigned char)entry.DIR_Name[0] == ENTRY_END)
                 return 0;
             if (is_skippable(&entry))
                 continue;
@@ -145,7 +145,7 @@ void cmd_cd(tokenlist *tokens) {
     if (strcmp(arg, ".") == 0)
         return;
 
-    uint32_t target = ((uint32_t)entry.DIR_FstClusHI << 16) | entry.DIR_FstClusLO;
+    unsigned int target = ((unsigned int)entry.DIR_FstClusHI << 16) | entry.DIR_FstClusLO;
     if (target == 0) /* ".." pointing at the root stores cluster 0 */
         target = bpb.BPB_RootClus;
 

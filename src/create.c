@@ -140,8 +140,10 @@ int find_parent_slot(FILE *fs, const BPB *bpb, unsigned int parent, const char n
             }
             if ((entry.DIR_Attr & ATTR_LONG_NAME) == ATTR_LONG_NAME || (entry.DIR_Attr & ATTR_VOLUME_ID) != 0)
                 continue;
-            if (memcmp(entry.DIR_Name, name, 11) == 0)
+            if (memcmp(entry.DIR_Name, name, 11) == 0) {
+                *slot_offset = offset;
                 return 1;
+            }
         }
 
         unsigned int next;
