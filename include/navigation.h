@@ -11,7 +11,7 @@
 /* Shared state, defined in main.c */
 extern FILE    *fs;
 extern BPB      bpb;
-extern uint32_t cwd_cluster;            /* first cluster of the current directory */
+extern unsigned int cwd_cluster;            /* first cluster of the current directory */
 extern char     cwd_path[MAX_PATH_LEN]; /* e.g. "" at root, "/DIR1/SUB" deeper */
 
 void cmd_cd(tokenlist *tokens);
