@@ -5,6 +5,7 @@
 #include "navigation.h" // #part 2 navigation
 #include "create.h"
 #include "open_files.h" // #part 4 read
+#include "update.h" // part 5 update
 
 //main needs to take in arguments (argc, argv) and check if they match a FAT32 filesystem
 
@@ -85,6 +86,14 @@ int main(int argc, char *argv[]) {
         else if(strcmp(tokens->items[0], "read") == 0) {
             cmd_read(tokens, fs, &bpb);
         }
+	// #part 5 update - write command
+	else if(strcmp(tokens->items[0], "write") == 0) {
+		cmd_write(input, tokens, fs, &bpb);
+	}
+	// #part 5 update - mv command
+	else if(strcmp(tokens->items[0], "mv") == 0) {
+		cmd_mv(tokens, fs, &bpb);
+	}
         else if(strcmp(tokens->items[0], "exit") == 0) {
             // Handle the "exit" command
             fclose(fs);
